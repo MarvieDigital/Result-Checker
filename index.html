@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="parent">
+        <img src="img/ChatGPT Image Aug 12, 2025, 05_59_12 PM.png" alt="school logo" class="logo">
+        <h1 id="federal">FEDERAL UNIVERSITY OYE-EKITI, EKITI STATE</h1>
+        <h2 id="student">Student Results Checker</h2>
+        <div id="child">
+            <h3 style="margin-left: 30%; font-size: 25px;">Enter Student Details</h3>
+            <!-- <label for="fullname">Fullname</label><br> -->
+            
+            <form method="post">
+            <input type="text" name="fullname" id="fullname" placeholder="Fullname" oninput="late()">
+            <select name="level" id="level" onchange="late()">
+                <option value="">--Select Class--</option>
+                <option value="SS1">SS1</option>
+                <option value="SS2">SS2</option>
+                <option value="SS3">SS3</option>
+            </select><br><br>
+            <script>
+                function late(){
+                    let level=document.getElementById("level").value;
+                    document.getElementById("cla").innerHTML=level;
+
+                    let fullname=document.getElementById("fullname").value;
+                    document.getElementById("full").innerHTML=fullname;
+                }
+            </script>
+            </form>
+
+        
+            <form method="post">
+                <select name="subject" id="subject" onchange="calculate()">
+                    <option value="">Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Further Mathematics">Further Mathematics</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Civic Education">Civic Education</option>
+                </select>
+                <input type="number" name="test1" id="test1" placeholder="Test1" maxlength="20" oninput="calculate()">
+                <input type="number" name="test2" id="test2" placeholder="Test2" maxlength="20" oninput="calculate()">
+                <input type="number" name="exam" id="exam" placeholder="Exam" oninput="calculate()">
+                <input type="number" name="total" id="total" placeholder="Total" oninput="calculate()" readonly>
+            
+            <script>
+                function calculate(){
+                    let subject=document.getElementById("subject").value;
+                    document.getElementById("sub0").innerHTML=subject;
+
+                    let test1=document.getElementById("test1").value;
+                    let test2=document.getElementById("test2").value;
+                    let exam=document.getElementById("exam").value;
+                    let result=Number(test1) + Number(test2) + Number(exam);
+                    let total=document.getElementById("total").value=result;
+                    document.getElementById("total0").innerHTML=result;
+
+                    if(total>=70 && total<=100){
+                        document.getElementById("grade0").innerHTML="A";
+                        document.getElementById("remark0").innerHTML="Excellent";
+                    }
+                    else if(total>=60 && total<=69){
+                        document.getElementById("grade0").innerHTML="B";
+                        document.getElementById("remark0").innerHTML="V.Good";
+                    }
+                    else if(total>=50 && total<=59){
+                        document.getElementById("grade0").innerHTML="C";
+                        document.getElementById("remark0").innerHTML="Good";
+                    }
+                    else if(total>=45 && total<=49){
+                        document.getElementById("grade0").innerHTML="D";
+                        document.getElementById("remark0").innerHTML="Fair";
+                    }
+                    else if(total>=40 && total<=44){
+                        document.getElementById("grade0").innerHTML="E";
+                        document.getElementById("remark0").innerHTML="Poor";
+                    }
+                    else if(total>=0 && total<=39){
+                        document.getElementById("grade0").innerHTML="F";
+                        document.getElementById("remark0").innerHTML="Fail";
+                    }
+                    else{
+                        document.getElementById("grade0").innerHTML="No Result"
+                        document.getElementById("remark0").innerHTML="No Result"
+                    }
+                }
+                
+            </script>
+            </form><br>
+
+            <form method="post">
+                <select name="subject1" id="subject1" onchange="movement()">
+                    <option value="">Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Futher Mathematics">Further Mathematics</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Civic Education">Civic Education</option>
+                </select>
+                <input type="number" name="test1a" id="test1a" placeholder="Test1" oninput="movement()">
+                <input type="number" name="test2a" id="test2a" placeholder="Test2" oninput="movement()">
+                <input type="number" name="exam1" id="exam1" placeholder="Exam" oninput="movement()">
+                <input type="number" name="total1" id="total1" placeholder="Total" oninput="movement()" readonly>
+
+            <script>
+                function movement(){
+                    let subject1=document.getElementById("subject1").value;
+                    document.getElementById("sub1").innerHTML=subject1;
+
+                    let test1a=document.getElementById("test1a").value;
+                    let test2a=document.getElementById("test2a").value;
+                    let exam1=document.getElementById("exam1").value;
+                    let result1=Number(test1a) + Number(test2a) + Number(exam1);
+                    let total1=document.getElementById("total1").value=result1;
+                    document.getElementById("tot1").innerHTML=result1;
+
+                    if(total1>=70 && total1<=100){
+                        document.getElementById("gra1").innerHTML="A";
+                        document.getElementById("rem1").innerHTML="Excellent";
+                    }
+                    else if(total1>=60 && total1<=69){
+                        document.getElementById("gra1").innerHTML="B";
+                        document.getElementById("rem1").innerHTML="V.Good";
+                    }
+                    else if(total1>=50 && total1<=59){
+                        document.getElementById("gra1").innerHTML="C";
+                        document.getElementById("rem1").innerHTML="Good";
+                    }
+                    else if(total1>=45 && total1<=49){
+                        document.getElementById("gra1").innerHTML="D";
+                        document.getElementById("rem1").innerHTML="Fair";
+                    }
+                    else if(total1>=40 && total1<=44){
+                        document.getElementById("gra1").innerHTML="E";
+                        document.getElementById("rem1").innerHTML="Poor";
+                    }
+                    else if(total1>=0 && total1<=39){
+                        document.getElementById("gra1").innerHTML="F";
+                        document.getElementById("rem1").innerHTML="Fail";
+                    }
+                    else{
+                        document.getElementById("gra1").innerHTML="No Result"
+                        document.getElementById("rem1").innerHTML="No Result"
+                    }
+                }
+                
+            </script>
+            </form><br>
+
+            <form method="post">
+                <select name="subject2" id="subject2" onchange="follow()">
+                    <option value="">Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Further Mathematics">Further Mathematics</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Civic Education">Civic Education</option>
+                </select>
+                <input type="number" name="test1b" id="test1b" placeholder="Test1" oninput="follow()">
+                <input type="number" name="test2b" id="test2b" placeholder="Test2" oninput="follow()">
+                <input type="number" name="exam2" id="exam2" placeholder="Exam" oninput="follow()">
+                <input type="number" name="total2" id="total2" placeholder="Total" oninput="follow()" readonly>
+            <script>
+                function follow(){
+                    let subject2=document.getElementById("subject2").value;
+                    document.getElementById("sub2").innerHTML=subject2;
+
+                    let test1b=document.getElementById("test1b").value;
+                    let test2b=document.getElementById("test2b").value;
+                    let exam2=document.getElementById("exam2").value;
+                    let result2=Number(test1b) + Number(test2b) + Number(exam2);
+                    let total2=document.getElementById("total2").value=result2;
+                    document.getElementById("tot2").innerHTML=result2;
+
+                    if(total2>=70 && total2<=100){
+                        document.getElementById("gra2").innerHTML="A";
+                        document.getElementById("rem2").innerHTML="Excellent";
+                    }
+                    else if(total2>=60 && total2<=69){
+                        document.getElementById("gra2").innerHTML="B";
+                        document.getElementById("rem2").innerHTML="V.Good";
+                    }
+                    else if(total2>=50 && total2<=59){
+                        document.getElementById("gra2").innerHTML="C";
+                        document.getElementById("rem2").innerHTML="Good";
+                    }
+                    else if(total2>=45 && total2<=49){
+                        document.getElementById("gra2").innerHTML="D";
+                        document.getElementById("rem2").innerHTML="Fair";
+                    }
+                    else if(total2>=40 && total2<=44){
+                        document.getElementById("gra2").innerHTML="E";
+                        document.getElementById("rem2").innerHTML="Poor";
+                    }
+                    else if(total2>=0 && total2<=39){
+                        document.getElementById("gra2").innerHTML="F";
+                        document.getElementById("rem2").innerHTML="Fail";
+                    }
+                    else{
+                        document.getElementById("gra2").innerHTML="No Result"
+                        document.getElementById("rem2").innerHTML="No Result"
+                    }
+                }
+                
+            </script>
+            </form><br>
+
+             <form method="post">
+                <select name="subject3" id="subject3" onchange="move()">
+                    <option value="">Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Further Mathematics">Further Mathematics</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Civic Education">Civic Education</option>
+                </select>
+                <input type="number" name="test1c" id="test1c" placeholder="Test1" oninput="move()">
+                <input type="number" name="test2c" id="test2c" placeholder="Test2" oninput="move()">
+                <input type="number" name="exam3" id="exam3" placeholder="Exam" oninput="move()">
+                <input type="number" name="total3" id="total3" placeholder="Total" oninput="move()" readonly>
+
+            <script>
+                 function move(){
+                    let subject3=document.getElementById("subject3").value;
+                    document.getElementById("sub3").innerHTML=subject3;
+
+                    let test1c=document.getElementById("test1c").value;
+                    let test2c=document.getElementById("test2c").value;
+                    let exam3=document.getElementById("exam3").value;
+                    let result3=Number(test1c) + Number(test2c) + Number(exam3);
+                    let total3=document.getElementById("total3").value=result3;
+                    document.getElementById("tot3").innerHTML=result3;
+
+                    if(total3>=70 && total3<=100){
+                        document.getElementById("gra3").innerHTML="A";
+                        document.getElementById("rem3").innerHTML="Excellent";
+                    }
+                    else if(total3>=60 && total3<=69){
+                        document.getElementById("gra3").innerHTML="B";
+                        document.getElementById("rem3").innerHTML="V.Good";
+                    }
+                    else if(total3>=50 && total3<=59){
+                        document.getElementById("gra3").innerHTML="C";
+                        document.getElementById("rem3").innerHTML="Good";
+                    }
+                    else if(total3>=45 && total3<=49){
+                        document.getElementById("gra3").innerHTML="D";
+                        document.getElementById("rem3").innerHTML="Fair";
+                    }
+                    else if(total3>=40 && total3<=44){
+                        document.getElementById("gra3").innerHTML="E";
+                        document.getElementById("rem3").innerHTML="Poor";
+                    }
+                    else if(total3>=0 && total3<=39){
+                        document.getElementById("gra3").innerHTML="F";
+                        document.getElementById("rem3").innerHTML="Fail";
+                    }
+                    else{
+                        document.getElementById("gra3").innerHTML="No Result"
+                        document.getElementById("rem3").innerHTML="No Result"
+                    }
+                }
+                
+            </script>
+            </form><br>
+
+             <form method="post">
+                <select name="subject4" id="subject4" onchange="talk()">
+                    <option value="">Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Further Mathematics">Further Mathematics</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Civic Education">Civic Education</option>
+                </select>
+                <input type="number" name="test1d" id="test1d" placeholder="Test1" oninput="talk()">
+                <input type="number" name="test2d" id="test2d" placeholder="Test2" oninput="talk()">
+                <input type="number" name="exam4" id="exam4" placeholder="Exam" oninput="talk()">
+                <input type="number" name="total4" id="total4" placeholder="Total" oninput="talk()" readonly>
+
+            <script>
+                function talk(){
+                    let subject4=document.getElementById("subject4").value;
+                    document.getElementById("sub4").innerHTML=subject4;
+
+                    let test1d=document.getElementById("test1d").value;
+                    let test2d=document.getElementById("test2d").value;
+                    let exam4=document.getElementById("exam4").value;
+                    let result4=Number(test1d) + Number(test2d) + Number(exam4);
+                    let total4=document.getElementById("total4").value=result4;
+                    document.getElementById("tot4").innerHTML=result4;
+
+                    if(total4>=70 && total4<=100){
+                        document.getElementById("gra4").innerHTML="A";
+                        document.getElementById("rem4").innerHTML="Excellent";
+                    }
+                    else if(total4>=60 && total4<=69){
+                        document.getElementById("gra4").innerHTML="B";
+                        document.getElementById("rem4").innerHTML="V.Good";
+                    }
+                    else if(total4>=50 && total4<=59){
+                        document.getElementById("gra4").innerHTML="C";
+                        document.getElementById("rem4").innerHTML="Good";
+                    }
+                    else if(total4>=45 && total4<=49){
+                        document.getElementById("gra4").innerHTML="D";
+                        document.getElementById("rem4").innerHTML="Fair";
+                    }
+                    else if(total4>=40 && total4<=44){
+                        document.getElementById("gra4").innerHTML="E";
+                        document.getElementById("rem4").innerHTML="Poor";
+                    }
+                    else if(total4>=0 && total4<=39){
+                        document.getElementById("gra4").innerHTML="F";
+                        document.getElementById("rem4").innerHTML="Fail";
+                    }
+                    else{
+                        document.getElementById("gra4").innerHTML="No Result"
+                        document.getElementById("rem4").innerHTML="No Result"
+                    }
+                }
+                
+            </script>
+            </form><br>
+
+             <form method="post">
+                <select name="subject5" id="subject5" onchange="walk()">
+                    <option value="">Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Further Mathematics">Further Mathematics</option>
+                    <option value="Econoimics">Economics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Civic Education">Civic Education</option>
+                </select>
+                <input type="number" name="test1e" id="test1e" placeholder="Test1" oninput="walk()">
+                <input type="number" name="test2e" id="test2e" placeholder="Test2" oninput="walk()">
+                <input type="number" name="exam5" id="exam5" placeholder="Exam" oninput="walk()">
+                <input type="number" name="total5" id="total5" placeholder="Total" oninput="walk()" readonly>
+
+            <script>
+                function walk(){
+                    let subject5=document.getElementById("subject5").value;
+                    document.getElementById("sub5").innerHTML=subject5;
+
+                    let test1e=document.getElementById("test1e").value;
+                    let test2e=document.getElementById("test2e").value;
+                    let exam5=document.getElementById("exam5").value;
+                    let result5=Number(test1e) + Number(test2e) + Number(exam5);
+                    let total5=document.getElementById("total5").value=result5;
+                    document.getElementById("tot5").innerHTML=result5;
+
+                    if(total5>=70 && total5<=100){
+                        document.getElementById("gra5").innerHTML="A";
+                        document.getElementById("rem5").innerHTML="Excellent";
+                    }
+                    else if(total5>=60 && total5<=69){
+                        document.getElementById("gra5").innerHTML="B";
+                        document.getElementById("rem5").innerHTML="V.Good";
+                    }
+                    else if(total5>=50 && total5<=59){
+                        document.getElementById("gra5").innerHTML="C";
+                        document.getElementById("rem5").innerHTML="Good";
+                    }
+                    else if(total5>=45 && total5<=49){
+                        document.getElementById("gra5").innerHTML="D";
+                        document.getElementById("rem5").innerHTML="Fair";
+                    }
+                    else if(total5>=40 && total5<=44){
+                        document.getElementById("gra5").innerHTML="E";
+                        document.getElementById("rem5").innerHTML="Poor";
+                    }
+                    else if(total5>=0 && total5<=39){
+                        document.getElementById("gra5").innerHTML="F";
+                        document.getElementById("rem5").innerHTML="Fail";
+                    }
+                    else{
+                        document.getElementById("gra5").innerHTML="No Result"
+                        document.getElementById("rem5").innerHTML="No Result"
+                    }
+                }
+            </script>
+            </form><br>
+
+             <form method="post">
+                <select name="subject6" id="subject6" onchange="six()">
+                    <option value="">Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Further Mathematics">Further Mathematics</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Civic Education">Civic Education</option>
+                </select>
+                <input type="number" name="test1f" id="test1f" placeholder="Test1" oninput="six()">
+                <input type="number" name="test2f" id="test2f" placeholder="Test2" oninput="six()">
+                <input type="number" name="exam6" id="exam6" placeholder="Exam" oninput="six()">
+                <input type="number" name="total6" id="total6" placeholder="Total" oninput="six()" readonly>
+            
+            <script>
+                function six(){
+                    let subject6=document.getElementById("subject6").value;
+                    document.getElementById("sub6").innerHTML=subject6;
+
+                    let test1f=document.getElementById("test1f").value;
+                    let test2f=document.getElementById("test2f").value;
+                    let exam6=document.getElementById("exam6").value;
+                    let result6=Number(test1f) + Number(test2f) + Number(exam6);
+                    let total6=document.getElementById("total6").value=result6;
+                    document.getElementById("tot6").innerHTML=result6;
+
+                    if(total6>=70 && total6<=100){
+                        document.getElementById("gra6").innerHTML="A";
+                        document.getElementById("rem6").innerHTML="Excellent";
+                    }
+                    else if(total6>=60 && total6<=69){
+                        document.getElementById("gra6").innerHTML="B";
+                        document.getElementById("rem6").innerHTML="V.Good";
+                    }
+                    else if(total6>=50 && total6<=59){
+                        document.getElementById("gra6").innerHTML="C";
+                        document.getElementById("rem6").innerHTML="Good";
+                    }
+                    else if(total6>=45 && total6<=49){
+                        document.getElementById("gra6").innerHTML="D";
+                        document.getElementById("rem6").innerHTML="Fair";
+                    }
+                    else if(total6>=40 && total6<=44){
+                        document.getElementById("gra6").innerHTML="E";
+                        document.getElementById("rem6").innerHTML="Poor";
+                    }
+                    else if(total6>=0 && total6<=39){
+                        document.getElementById("gra6").innerHTML="F";
+                        document.getElementById("rem6").innerHTML="Fail";
+                    }
+                    else{
+                        document.getElementById("gra6").innerHTML="No Result"
+                        document.getElementById("rem6").innerHTML="No Result"
+                    }
+                }
+            </script>
+            </form><br>
+
+             <form method="post">
+                <select name="subject7" id="subject7" onchange="seven()">
+                    <option value="">Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Futher Mathematics">Further Mathematics</option>
+                    <option value="Econoimics">Economics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="Civic Education">Civic Education</option>
+                </select>
+                <input type="number" name="test1g" id="test1g" placeholder="Test1" oninput="seven()">
+                <input type="number" name="test2g" id="test2g" placeholder="Test2" oninput="seven()">
+                <input type="number" name="exam7" id="exam7" placeholder="Exam" oninput="seven()">
+                <input type="number" name="total7" id="total7" placeholder="Total" oninput="seven()" readonly>
+
+            <script>
+                function seven(){
+                    let subject7=document.getElementById("subject7").value;
+                    document.getElementById("sub7").innerHTML=subject7;
+
+                    let test1g=document.getElementById("test1g").value;
+                    let test2g=document.getElementById("test2g").value;
+                    let exam7=document.getElementById("exam7").value;
+                    let result7=Number(test1g) + Number(test2g) + Number(exam7);
+                    let total7=document.getElementById("total7").value=result7;
+                    document.getElementById("tot7").innerHTML=result7;
+
+                    if(total7>=70 && total7<=100){
+                        document.getElementById("gra7").innerHTML="A";
+                        document.getElementById("rem7").innerHTML="Excellent";
+                    }
+                    else if(total7>=60 && total7<=69){
+                        document.getElementById("gra7").innerHTML="B";
+                        document.getElementById("rem7").innerHTML="V.Good";
+                    }
+                    else if(total7>=50 && total7<=59){
+                        document.getElementById("gra7").innerHTML="C";
+                        document.getElementById("rem7").innerHTML="Good";
+                    }
+                    else if(total7>=45 && total7<=49){
+                        document.getElementById("gra7").innerHTML="D";
+                        document.getElementById("rem7").innerHTML="Fair";
+                    }
+                    else if(total7>=40 && total7<=44){
+                        document.getElementById("gra7").innerHTML="E";
+                        document.getElementById("rem7").innerHTML="Poor";
+                    }
+                    else if(total7>=0 && total7<=39){
+                        document.getElementById("gra7").innerHTML="F";
+                        document.getElementById("rem7").innerHTML="Fail";
+                    }
+                    else{
+                        document.getElementById("gra7").innerHTML="No Result"
+                        document.getElementById("rem7").innerHTML="No Result"
+                    }
+                }
+            </script>
+            </form><br>
+
+        </div>
+
+        <div id="first">
+            <h3 style="color: #0d1b2a; font-size: 30px;">Student Result</h3>
+            <p style="font-weight: bold; font-size: 18px; margin-top: 0px;">Fullname: <span id="full"></span></p>
+            <p style="font-weight: bold; font-size: 18px; margin-left: 57%; margin-top: 0px;">Class: <span id="cla"></span></p>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Remark</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td id="sub0"></td>
+                        <td id="total0"></td>
+                        <td id="grade0"></td>
+                        <td id="remark0"></td>
+                    </tr>
+
+                    <tr>
+                        <td id="sub1"></td>
+                        <td id="tot1"></td>
+                        <td id="gra1"></td>
+                        <td id="rem1"></td>
+                    </tr>
+                    <tr>
+                        <td id="sub2"></td>
+                        <td id="tot2"></td>
+                        <td id="gra2"></td>
+                        <td id="rem2"></td>
+                    </tr>
+                    <tr>
+                        <td id="sub3"></td>
+                        <td id="tot3"></td>
+                        <td id="gra3"></td>
+                        <td id="rem3"></td>
+                    </tr>
+                    <tr>
+                        <td id="sub4"></td>
+                        <td id="tot4"></td>
+                        <td id="gra4"></td>
+                        <td id="rem4"></td>
+                    </tr>
+                    <tr>
+                        <td id="sub5"></td>
+                        <td id="tot5"></td>
+                        <td id="gra5"></td>
+                        <td id="rem5"></td>
+                    </tr>
+                    <tr>
+                        <td id="sub6"></td>
+                        <td id="tot6"></td>
+                        <td id="gra6"></td>
+                        <td id="rem6"></td>
+                    </tr>
+                    <tr>
+                        <td id="sub7"></td>
+                        <td id="tot7"></td>
+                        <td id="gra7"></td>
+                        <td id="rem7"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+        </div>
+    </div>
+
+    <script>
+        let today=new Date();
+        let hour=today.getHours();
+        let greetings;
+
+        if(hour>=0 && hour<12){
+            greetings="Good Morning!";
+        }
+        else if(hour>=12 && hour<16){
+            greetings="Good Afternoon";
+        }
+        else if(hour>=16 && hour<19){
+            greetings="Good Evening";
+        }
+        else if(hour>=19 && hour<0){
+            greetings="Good Evening";
+        }
+        else{
+            greetings="No Greetings";
+        }
+
+        alert(greetings);
+
+    </script>
+</body>
+</html>
